@@ -1,0 +1,11 @@
+metric,value,unit
+Id-Vds points,190,points
+Id-Vgs points,19,points
+Load-curve points,3439,points
+VTC points,1801,points
+Id-Vds maximum,197.83499600000002,µA
+Id-Vgs maximum,197.83499600000002,µA
+Switching threshold,0.8769092341365239,V
+Vout at Vin=0,1.79999999,V
+Vout at Vin=1.8,1.25095778e-06,V
+Maximum absolute Vout difference,0.07010952271460646,mV

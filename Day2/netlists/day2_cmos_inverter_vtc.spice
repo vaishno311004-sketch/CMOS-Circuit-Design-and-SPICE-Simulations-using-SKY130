@@ -1,0 +1,18 @@
+* Day 2 CMOS inverter VTC
+.lib "sky130_fd_pr/models/sky130.lib.spice" tt
+.temp 27
+
+Vdd vdd 0 1.8
+Vin in 0 0
+
+XM1 out in 0 0 sky130_fd_pr__nfet_01v8 w=0.36 l=0.15
+XM2 out in vdd vdd sky130_fd_pr__pfet_01v8 w=0.84 l=0.15
+
+.dc Vin 0 1.8 0.001
+
+.control
+run
+setplot dc1
+.endc
+
+.end

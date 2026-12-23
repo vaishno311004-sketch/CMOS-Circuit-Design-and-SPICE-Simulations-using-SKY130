@@ -7,6 +7,7 @@ Practical workshop documentation on CMOS circuit design using the SkyWater 130 n
 | Day | Topic | Documentation |
 | --- | --- | --- |
 | 1 | Basics of NMOS drain current (Id) vs. drain-to-source voltage (Vds) | [Day 1 — Completed](Day1/README.md) |
+| 2 | Velocity saturation and CMOS inverter VTC | [Day 2 — Completed](Day2/README.md) |
 
 ## Tools
 
