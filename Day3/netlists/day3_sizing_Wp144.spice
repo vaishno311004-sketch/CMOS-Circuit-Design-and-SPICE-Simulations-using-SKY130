@@ -1,0 +1,28 @@
+* Day 3 CMOS inverter sizing comparison
+.lib "sky130_fd_pr/models/sky130.lib.spice" tt
+.temp 27
+
+XM1 out in vdd vdd sky130_fd_pr__pfet_01v8 w=1.44 l=0.15
+XM2 out in 0 0 sky130_fd_pr__nfet_01v8 w=0.36 l=0.15
+
+Cload out 0 50f
+Vdd vdd 0 1.8
+Vin in 0 PULSE(0 1.8 0 100p 100p 2n 4n)
+
+.control
+set wr_vecnames
+set wr_singlescale
+
+dc Vin 0 1.8 0.001
+meas dc vm FIND v(in) WHEN v(out)=v(in)
+wrdata /home/vidyashree/CMOS_Workshop/Day3/graphs/vtc_Wp144.dat v(in) v(out)
+
+tran 1p 10n 0 1p
+meas tran tphl TRIG v(in) VAL=0.9 RISE=2 TARG v(out) VAL=0.9 FALL=2
+meas tran tplh TRIG v(in) VAL=0.9 FALL=2 TARG v(out) VAL=0.9 RISE=2
+
+wrdata /home/vidyashree/CMOS_Workshop/Day3/graphs/tran_Wp144.dat v(in) v(out)
+quit
+.endc
+
+.end

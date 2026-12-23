@@ -1,0 +1,33 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * day 3 cmos inverter sizing comparison
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00 Reference value :  9.58000e-01 Reference value :  1.58500e+00
+No. of Data Rows : 1801
+vm                  =  8.769092e-01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+out                                        1.8
+in                                           0
+vdd                                        1.8
+vin#branch                                   0
+vdd#branch                        -1.85734e-12
+
+ Reference value :  1.21450e-09 Reference value :  3.20150e-09 Reference value :  5.27550e-09 Reference value :  7.29950e-09 Reference value :  9.37050e-09
+No. of Data Rows : 10035
+tphl                =  2.866029e-10 targ=  4.336603e-09 trig=  4.050000e-09
+tplh                =  3.315802e-10 targ=  6.481580e-09 trig=  6.150000e-09
+ngspice-45.2 done
