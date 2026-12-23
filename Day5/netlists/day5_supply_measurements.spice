@@ -1,0 +1,143 @@
+* Day 5 CMOS supply variation analysis
+.lib "sky130_fd_pr/models/sky130.lib.spice" tt
+.temp 27
+
+XM1 out in vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15
+XM2 out in 0 0 sky130_fd_pr__nfet_01v8 w=0.36 l=0.15
+
+Cload out 0 50f
+Vdd vdd 0 1.8
+Vin in 0 0
+
+.control
+set wr_vecnames
+set wr_singlescale
+echo ===== VDD = 1.8 V =====
+alter Vdd = 1.8
+dc Vin 0 1.8 0.01
+
+let gain = deriv(v(out))
+
+meas dc vm FIND v(in) WHEN v(out)=v(in)
+meas dc vil FIND v(in) WHEN gain=-1 FALL=1
+meas dc vih FIND v(in) WHEN gain=-1 RISE=1
+meas dc voh FIND v(out) WHEN gain=-1 FALL=1
+meas dc vol FIND v(out) WHEN gain=-1 RISE=1
+meas dc gain_min MIN gain
+
+let nml = vil - vol
+let nmh = voh - vih
+
+print vm vil vih voh vol nml nmh gain_min
+
+wrdata /home/vidyashree/CMOS_Workshop/Day5/graphs/supply_V18.dat v(in) v(out) gain
+print vm vil vih voh vol nml nmh gain_min > /home/vidyashree/CMOS_Workshop/Day5/reports/supply_V18.txt
+
+echo ===== VDD = 1.6 V =====
+alter Vdd = 1.6
+dc Vin 0 1.8 0.01
+
+let gain = deriv(v(out))
+
+meas dc vm FIND v(in) WHEN v(out)=v(in)
+meas dc vil FIND v(in) WHEN gain=-1 FALL=1
+meas dc vih FIND v(in) WHEN gain=-1 RISE=1
+meas dc voh FIND v(out) WHEN gain=-1 FALL=1
+meas dc vol FIND v(out) WHEN gain=-1 RISE=1
+meas dc gain_min MIN gain
+
+let nml = vil - vol
+let nmh = voh - vih
+
+print vm vil vih voh vol nml nmh gain_min
+
+wrdata /home/vidyashree/CMOS_Workshop/Day5/graphs/supply_V16.dat v(in) v(out) gain
+print vm vil vih voh vol nml nmh gain_min > /home/vidyashree/CMOS_Workshop/Day5/reports/supply_V16.txt
+
+echo ===== VDD = 1.4 V =====
+alter Vdd = 1.4
+dc Vin 0 1.8 0.01
+
+let gain = deriv(v(out))
+
+meas dc vm FIND v(in) WHEN v(out)=v(in)
+meas dc vil FIND v(in) WHEN gain=-1 FALL=1
+meas dc vih FIND v(in) WHEN gain=-1 RISE=1
+meas dc voh FIND v(out) WHEN gain=-1 FALL=1
+meas dc vol FIND v(out) WHEN gain=-1 RISE=1
+meas dc gain_min MIN gain
+
+let nml = vil - vol
+let nmh = voh - vih
+
+print vm vil vih voh vol nml nmh gain_min
+
+wrdata /home/vidyashree/CMOS_Workshop/Day5/graphs/supply_V14.dat v(in) v(out) gain
+print vm vil vih voh vol nml nmh gain_min > /home/vidyashree/CMOS_Workshop/Day5/reports/supply_V14.txt
+
+echo ===== VDD = 1.2 V =====
+alter Vdd = 1.2
+dc Vin 0 1.8 0.01
+
+let gain = deriv(v(out))
+
+meas dc vm FIND v(in) WHEN v(out)=v(in)
+meas dc vil FIND v(in) WHEN gain=-1 FALL=1
+meas dc vih FIND v(in) WHEN gain=-1 RISE=1
+meas dc voh FIND v(out) WHEN gain=-1 FALL=1
+meas dc vol FIND v(out) WHEN gain=-1 RISE=1
+meas dc gain_min MIN gain
+
+let nml = vil - vol
+let nmh = voh - vih
+
+print vm vil vih voh vol nml nmh gain_min
+
+wrdata /home/vidyashree/CMOS_Workshop/Day5/graphs/supply_V12.dat v(in) v(out) gain
+print vm vil vih voh vol nml nmh gain_min > /home/vidyashree/CMOS_Workshop/Day5/reports/supply_V12.txt
+
+echo ===== VDD = 1.0 V =====
+alter Vdd = 1.0
+dc Vin 0 1.8 0.01
+
+let gain = deriv(v(out))
+
+meas dc vm FIND v(in) WHEN v(out)=v(in)
+meas dc vil FIND v(in) WHEN gain=-1 FALL=1
+meas dc vih FIND v(in) WHEN gain=-1 RISE=1
+meas dc voh FIND v(out) WHEN gain=-1 FALL=1
+meas dc vol FIND v(out) WHEN gain=-1 RISE=1
+meas dc gain_min MIN gain
+
+let nml = vil - vol
+let nmh = voh - vih
+
+print vm vil vih voh vol nml nmh gain_min
+
+wrdata /home/vidyashree/CMOS_Workshop/Day5/graphs/supply_V10.dat v(in) v(out) gain
+print vm vil vih voh vol nml nmh gain_min > /home/vidyashree/CMOS_Workshop/Day5/reports/supply_V10.txt
+
+echo ===== VDD = 0.8 V =====
+alter Vdd = 0.8
+dc Vin 0 1.8 0.01
+
+let gain = deriv(v(out))
+
+meas dc vm FIND v(in) WHEN v(out)=v(in)
+meas dc vil FIND v(in) WHEN gain=-1 FALL=1
+meas dc vih FIND v(in) WHEN gain=-1 RISE=1
+meas dc voh FIND v(out) WHEN gain=-1 FALL=1
+meas dc vol FIND v(out) WHEN gain=-1 RISE=1
+meas dc gain_min MIN gain
+
+let nml = vil - vol
+let nmh = voh - vih
+
+print vm vil vih voh vol nml nmh gain_min
+
+wrdata /home/vidyashree/CMOS_Workshop/Day5/graphs/supply_V08.dat v(in) v(out) gain
+print vm vil vih voh vol nml nmh gain_min > /home/vidyashree/CMOS_Workshop/Day5/reports/supply_V08.txt
+
+quit
+.endc
+.end
