@@ -8,7 +8,9 @@ Practical workshop documentation on CMOS circuit design using the SkyWater 130 n
 | --- | --- | --- |
 | 1 | Basics of NMOS drain current (Id) vs. drain-to-source voltage (Vds) | [Day 1 — Completed](Day1/README.md) |
 | 2 | Velocity saturation and CMOS inverter VTC | [Day 2 — Completed](Day2/README.md) |
-
+| 3 | CMOS switching threshold and dynamic simulations | [Day 3 — Completed](Day3/README.md) |
+| 4 | CMOS noise margin robustness evaluation | [Day 4 — Completed](Day4/README.md) |
+| 5 | CMOS power supply and device variation | [Day 5 — Completed](Day5/README.md) |
 ## Tools
 
 - Ubuntu Linux
